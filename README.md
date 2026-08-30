@@ -42,3 +42,13 @@ that guest actions keep changing.
 4. **Every screen declares its data needs.** No component fetches ad hoc.
 5. **Server is the authority.** Price, availability and permissions are
    recomputed server-side. The client never decides money.
+
+## Visual map
+
+An interactive, browsable version of this spec — the guest→host loop, the
+filterable screen inventory with web/Android deltas, calendar states, and the
+build order — is published at:
+
+https://claude.ai/code/artifact/29bb0677-0e37-4a6c-adf0-e7e3796b8c5d
+
+Source: [`docs/system-map.html`](docs/system-map.html)

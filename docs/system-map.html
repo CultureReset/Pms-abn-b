@@ -1,0 +1,708 @@
+<title>Rental Platform System Map</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500;12..96,75..100,700;12..96,75..100,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+:root{
+  --paper:#F2F4F1; --raised:#FBFCFA; --sunk:#E7EAE5;
+  --ink:#171C19; --ink-2:#3D453F; --ink-3:#6B746D;
+  --rule:#D3D8D1; --rule-strong:#B4BBB2;
+  --guest:#2F6DA4; --guest-soft:#E4EDF5;
+  --host:#8A6414; --host-soft:#F3EBDA;
+  --core:#1C5D59; --core-soft:#DEEBE9;
+  --danger:#9B3226; --ok:#2E6B3F;
+  --shadow:0 1px 2px rgba(23,28,25,.06),0 8px 24px -12px rgba(23,28,25,.18);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#121614; --raised:#1A201D; --sunk:#0D110F;
+    --ink:#E7ECE8; --ink-2:#B4BDB7; --ink-3:#828C85;
+    --rule:#2A322E; --rule-strong:#3D4742;
+    --guest:#7FB4E0; --guest-soft:#17293A;
+    --host:#D9AC55; --host-soft:#2E2515;
+    --core:#6FC3BC; --core-soft:#122E2C;
+    --danger:#E08A7D; --ok:#7FC195;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121614; --raised:#1A201D; --sunk:#0D110F;
+  --ink:#E7ECE8; --ink-2:#B4BDB7; --ink-3:#828C85;
+  --rule:#2A322E; --rule-strong:#3D4742;
+  --guest:#7FB4E0; --guest-soft:#17293A;
+  --host:#D9AC55; --host-soft:#2E2515;
+  --core:#6FC3BC; --core-soft:#122E2C;
+  --danger:#E08A7D; --ok:#7FC195;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.6; margin:0;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:"Bricolage Grotesque","Archivo",system-ui,sans-serif;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.018em;line-height:1.1}
+code,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+a{color:inherit}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* ---------- masthead ---------- */
+.mast{border-bottom:1px solid var(--rule);background:var(--raised)}
+.mast .wrap{padding-top:52px;padding-bottom:40px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 18px}
+.mast h1{font-size:clamp(38px,6vw,68px);font-weight:800;letter-spacing:-.032em;max-width:16ch}
+.mast .lede{font-size:18px;color:var(--ink-2);max-width:62ch;margin:20px 0 0}
+.mast .lede strong{color:var(--ink);font-weight:600}
+.mastmeta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3)}
+.mastmeta b{color:var(--ink-2);font-weight:500}
+
+/* ---------- nav rail ---------- */
+.shell{display:grid;grid-template-columns:196px minmax(0,1fr);gap:52px;align-items:start}
+.rail{position:sticky;top:24px;padding:36px 0;font-size:13px}
+.rail-h{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin:0 0 12px;padding-left:11px}
+.rail a{display:block;padding:5px 0 5px 11px;color:var(--ink-3);text-decoration:none;border-left:2px solid var(--rule);transition:color .12s,border-color .12s}
+.rail a:hover,.rail a:focus-visible{color:var(--ink);border-left-color:var(--ink-2)}
+.rail .gap{height:14px}
+main{padding:36px 0 90px;min-width:0}
+
+section{padding:38px 0;border-top:1px solid var(--rule)}
+section:first-child{border-top:0;padding-top:12px}
+.sec-n{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--ink-3);text-transform:uppercase;margin:0 0 9px}
+section > h2{font-size:29px;letter-spacing:-.024em}
+.sub{color:var(--ink-2);max-width:66ch;margin:12px 0 0}
+
+/* ---------- surface chips ---------- */
+.tag{display:inline-flex;align-items:center;gap:6px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:3px;font-weight:500;white-space:nowrap}
+.t-guest{background:var(--guest-soft);color:var(--guest)}
+.t-host{background:var(--host-soft);color:var(--host)}
+.t-core{background:var(--core-soft);color:var(--core)}
+
+/* ---------- the loop diagram ---------- */
+.loop{margin-top:26px;background:var(--raised);border:1px solid var(--rule);border-radius:6px;padding:30px;overflow-x:auto}
+.loop svg{display:block;min-width:660px;width:100%;height:auto}
+.loop text{font-family:"IBM Plex Sans",sans-serif}
+.lbl{font-size:12.5px;font-weight:600}
+.lbl-s{font-family:"IBM Plex Mono",monospace!important;font-size:10px;letter-spacing:.05em}
+.loop-note{margin:20px 0 0;font-size:14.5px;color:var(--ink-2);max-width:70ch}
+
+/* ---------- layer stack ---------- */
+.layers{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.layer{border:1px solid var(--rule);border-radius:6px;background:var(--raised);padding:18px 20px;display:grid;grid-template-columns:132px minmax(0,1fr);gap:22px}
+.layer-k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);padding-top:2px}
+.layer h4{font-size:15px;margin-bottom:7px}
+.layer p{margin:0;font-size:14px;color:var(--ink-2)}
+.pkgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.pkg{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:var(--sunk);border:1px solid var(--rule);border-radius:3px;padding:2px 7px;color:var(--ink-2)}
+.rule-strip{margin-top:22px;border-left:3px solid var(--core);background:var(--core-soft);padding:14px 18px;border-radius:0 5px 5px 0;font-size:14.5px}
+.rule-strip b{font-weight:600}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:26px;padding:14px 16px;background:var(--sunk);border:1px solid var(--rule);border-radius:6px;position:sticky;top:12px;z-index:5;backdrop-filter:blur(6px)}
+.cgroup{display:flex;align-items:center;gap:9px}
+.cgroup > span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3)}
+.seg{display:flex;border:1px solid var(--rule-strong);border-radius:5px;overflow:hidden;background:var(--raised)}
+.seg button{font:inherit;font-size:13px;font-weight:500;border:0;background:transparent;color:var(--ink-2);padding:6px 13px;cursor:pointer;border-right:1px solid var(--rule);transition:background .12s,color .12s}
+.seg button:last-child{border-right:0}
+.seg button:hover{background:var(--sunk);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--core);outline-offset:-2px}
+.count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);margin-left:auto}
+
+/* ---------- screen cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:20px}
+.card{border:1px solid var(--rule);border-left-width:3px;border-radius:5px;background:var(--raised);padding:17px 18px;box-shadow:var(--shadow)}
+.card.s-guest{border-left-color:var(--guest)}
+.card.s-host{border-left-color:var(--host)}
+.card[hidden]{display:none}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:9px}
+.card h4{font-size:16.5px;letter-spacing:-.012em}
+.route{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);margin:3px 0 0;word-break:break-all}
+.card p.why{margin:9px 0 0;font-size:14px;color:var(--ink-2)}
+.card dl{margin:13px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 12px;font-size:13px}
+.card dt{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.card dd{margin:0;color:var(--ink-2)}
+.card dd .k{color:var(--ink);font-weight:500}
+.tbls{display:flex;flex-wrap:wrap;gap:4px}
+.tbls span{font-family:"IBM Plex Mono",monospace;font-size:11px;background:var(--sunk);border-radius:3px;padding:1px 6px;color:var(--ink-2)}
+.plat{margin-top:12px;padding-top:11px;border-top:1px dashed var(--rule);font-size:13px;color:var(--ink-2);display:flex;gap:9px}
+.plat b{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);flex:none;padding-top:3px;width:52px}
+
+/* ---------- calendar legend ---------- */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:10px;margin-top:24px}
+.cell{border:1px solid var(--rule);border-radius:5px;background:var(--raised);padding:12px}
+.swatch{height:44px;border-radius:4px;border:1px solid var(--rule-strong);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:5px;margin-bottom:9px}
+.swatch em{font-family:"IBM Plex Mono",monospace;font-size:10.5px;font-style:normal;color:var(--ink-2)}
+.sw-avail{background:var(--raised)}
+.sw-booked{background:var(--host-soft)}
+.sw-booked::after{content:"";position:absolute;left:0;right:0;top:9px;height:15px;background:var(--host);opacity:.85;border-radius:8px}
+.sw-blocked{background:repeating-linear-gradient(45deg,var(--sunk),var(--sunk) 4px,var(--rule) 4px,var(--rule) 8px)}
+.sw-rule{background:repeating-linear-gradient(45deg,var(--sunk),var(--sunk) 7px,var(--rule) 7px,var(--rule) 10px)}
+.sw-past{background:var(--sunk);opacity:.55}
+.sw-today{background:var(--raised);box-shadow:inset 0 0 0 2px var(--core)}
+.sw-custom{background:var(--raised)}
+.sw-custom em{color:var(--core);font-weight:600}
+.sw-custom::before{content:"";position:absolute;top:6px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--core)}
+.sw-sel{background:var(--core-soft);box-shadow:inset 0 0 0 2px var(--core)}
+.cell b{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px}
+.cell span.d{font-size:12.5px;color:var(--ink-3);line-height:1.45;display:block}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;margin-top:22px;border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;background:var(--raised);min-width:540px}
+th,td{text-align:left;padding:10px 15px;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);background:var(--sunk);font-weight:500}
+tbody tr:last-child td{border-bottom:0}
+td.mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink-2)}
+
+/* ---------- data groups ---------- */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:12px;margin-top:24px}
+.dgroup{border:1px solid var(--rule);border-radius:5px;background:var(--raised);padding:15px 16px}
+.dgroup h4{font-size:14.5px;display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.dgroup h4 i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:11px;color:var(--ink-3);font-weight:400}
+.dgroup ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px}
+.dgroup li{font-family:"IBM Plex Mono",monospace;font-size:11.5px;background:var(--sunk);border-radius:3px;padding:2px 6px;color:var(--ink-2)}
+.dgroup li.hot{background:var(--core);color:var(--paper);font-weight:500}
+
+/* ---------- build order ---------- */
+.steps{margin-top:24px;display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:20px;padding:17px 0;border-top:1px solid var(--rule)}
+.step:first-child{border-top:0}
+.step-n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-3);padding-top:3px;letter-spacing:.05em}
+.step h4{font-size:16px;margin-bottom:5px}
+.step p{margin:0;font-size:14px;color:var(--ink-2)}
+.step .out{margin-top:8px;font-size:13px;color:var(--ink-3)}
+.step .out b{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+
+footer{border-top:1px solid var(--rule);background:var(--raised)}
+footer .wrap{padding:28px 0;font-size:13px;color:var(--ink-3);display:flex;flex-wrap:wrap;gap:8px 28px}
+footer .mono{font-size:12px}
+
+@media(max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0}
+  .rail{display:none}
+  .wrap{padding:0 20px}
+  .layer{grid-template-columns:1fr;gap:8px}
+  .controls{position:static}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="eyebrow">PMS-ABN · Ground-up rebuild · Web + Android</p>
+    <h1>Rental Platform System Map</h1>
+    <p class="lede">Every screen, every control, and every table behind an Airbnb-class rental platform — the <strong>public guest front end</strong> and the <strong>host dashboard</strong>, specified once and shipped to web and Android from one shared core.</p>
+    <div class="mastmeta">
+      <span><b>Surfaces</b> &nbsp;Guest web · Host web · Expo/RN Android</span>
+      <span><b>Sections</b> &nbsp;15 host · 10 guest</span>
+      <span><b>Tables</b> &nbsp;58 across 10 domains</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap shell">
+  <nav class="rail" aria-label="Sections">
+    <p class="rail-h">Contents</p>
+    <a href="#loop">The loop</a>
+    <a href="#layers">Architecture</a>
+    <a href="#modular">Modularity</a>
+    <div class="gap"></div>
+    <a href="#surfaces">Screen inventory</a>
+    <a href="#calendar">Calendar states</a>
+    <a href="#clicks">Click graph</a>
+    <div class="gap"></div>
+    <a href="#data">Data model</a>
+    <a href="#deltas">Web ↔ Android</a>
+    <a href="#order">Build order</a>
+  </nav>
+
+  <main>
+
+  <!-- ============ LOOP ============ -->
+  <section id="loop">
+    <p class="sec-n">01 — The thesis</p>
+    <h2>A guest action creates host work. The dashboard is the queue of that work.</h2>
+    <p class="sub">Everything in this system is a refinement of one loop. Understand the loop and every section of the dashboard explains itself — each one is a different view onto the same reservation moving through the same states.</p>
+
+    <div class="loop">
+      <svg viewBox="0 0 900 268" role="img" aria-labelledby="looptitle">
+        <title id="looptitle">A guest searches, books, and creates a reservation, which generates host work across the calendar, inbox, tasks, and payouts, which in turn changes what guests can find in search.</title>
+        <defs>
+          <marker id="ar" markerWidth="9" markerHeight="9" refX="7.5" refY="3.2" orient="auto">
+            <path d="M0,0 L7.5,3.2 L0,6.4 z" fill="var(--rule-strong)"/>
+          </marker>
+        </defs>
+
+        <!-- guest row -->
+        <text x="0" y="14" class="lbl-s" fill="var(--guest)">GUEST SIDE — DEMAND</text>
+        <g>
+          <rect x="0" y="26" width="132" height="44" rx="4" fill="var(--guest-soft)" stroke="var(--guest)"/>
+          <text x="66" y="53" class="lbl" fill="var(--guest)" text-anchor="middle">Search</text>
+
+          <rect x="176" y="26" width="132" height="44" rx="4" fill="var(--guest-soft)" stroke="var(--guest)"/>
+          <text x="242" y="53" class="lbl" fill="var(--guest)" text-anchor="middle">Listing page</text>
+
+          <rect x="352" y="26" width="132" height="44" rx="4" fill="var(--guest-soft)" stroke="var(--guest)"/>
+          <text x="418" y="48" class="lbl" fill="var(--guest)" text-anchor="middle">Quote</text>
+          <text x="418" y="62" class="lbl-s" fill="var(--guest)" text-anchor="middle">SERVER-PRICED</text>
+
+          <rect x="528" y="26" width="132" height="44" rx="4" fill="var(--guest-soft)" stroke="var(--guest)"/>
+          <text x="594" y="53" class="lbl" fill="var(--guest)" text-anchor="middle">Book</text>
+
+          <line x1="132" y1="48" x2="170" y2="48" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+          <line x1="308" y1="48" x2="346" y2="48" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+          <line x1="484" y1="48" x2="522" y2="48" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+        </g>
+
+        <!-- reservation core -->
+        <line x1="594" y1="70" x2="594" y2="106" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+        <rect x="470" y="112" width="248" height="46" rx="4" fill="var(--core-soft)" stroke="var(--core)" stroke-width="1.5"/>
+        <text x="594" y="132" class="lbl" fill="var(--core)" text-anchor="middle">reservations</text>
+        <text x="594" y="147" class="lbl-s" fill="var(--core)" text-anchor="middle">CONFIRMED · OR · REQUEST_PENDING</text>
+
+        <!-- fan out -->
+        <text x="0" y="188" class="lbl-s" fill="var(--host)">HOST SIDE — SUPPLY</text>
+        <g>
+          <line x1="594" y1="158" x2="594" y2="176" stroke="var(--rule-strong)"/>
+          <line x1="96" y1="176" x2="806" y2="176" stroke="var(--rule-strong)"/>
+          <line x1="96" y1="176" x2="96" y2="196" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+          <line x1="272" y1="176" x2="272" y2="196" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+          <line x1="448" y1="176" x2="448" y2="196" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+          <line x1="624" y1="176" x2="624" y2="196" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+          <line x1="806" y1="176" x2="806" y2="196" stroke="var(--rule-strong)" marker-end="url(#ar)"/>
+
+          <rect x="34" y="200" width="124" height="46" rx="4" fill="var(--host-soft)" stroke="var(--host)"/>
+          <text x="96" y="220" class="lbl" fill="var(--host)" text-anchor="middle">Today</text>
+          <text x="96" y="235" class="lbl-s" fill="var(--host)" text-anchor="middle">ACTION QUEUE</text>
+
+          <rect x="210" y="200" width="124" height="46" rx="4" fill="var(--host-soft)" stroke="var(--host)"/>
+          <text x="272" y="220" class="lbl" fill="var(--host)" text-anchor="middle">Calendar</text>
+          <text x="272" y="235" class="lbl-s" fill="var(--host)" text-anchor="middle">DATES BLOCKED</text>
+
+          <rect x="386" y="200" width="124" height="46" rx="4" fill="var(--host-soft)" stroke="var(--host)"/>
+          <text x="448" y="220" class="lbl" fill="var(--host)" text-anchor="middle">Inbox</text>
+          <text x="448" y="235" class="lbl-s" fill="var(--host)" text-anchor="middle">THREAD + AUTO-MSG</text>
+
+          <rect x="562" y="200" width="124" height="46" rx="4" fill="var(--host-soft)" stroke="var(--host)"/>
+          <text x="624" y="220" class="lbl" fill="var(--host)" text-anchor="middle">Tasks</text>
+          <text x="624" y="235" class="lbl-s" fill="var(--host)" text-anchor="middle">TURNOVER FIRES</text>
+
+          <rect x="744" y="200" width="124" height="46" rx="4" fill="var(--host-soft)" stroke="var(--host)"/>
+          <text x="806" y="220" class="lbl" fill="var(--host)" text-anchor="middle">Earnings</text>
+          <text x="806" y="235" class="lbl-s" fill="var(--host)" text-anchor="middle">PAYOUT SCHEDULED</text>
+        </g>
+
+        <!-- feedback -->
+        <path d="M868 223 C892 223 892 100 892 60 L892 48 L672 48" fill="none" stroke="var(--rule-strong)" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+        <text x="770" y="98" class="lbl-s" fill="var(--ink-3)" text-anchor="middle">reviews · rating · availability</text>
+        <text x="770" y="112" class="lbl-s" fill="var(--ink-3)" text-anchor="middle">feed back into search</text>
+      </svg>
+    </div>
+    <p class="loop-note">The dashed return path is the part that is easy to miss and expensive to retrofit: a completed stay produces a review, a rating and freed dates, all of which re-enter the search index and change what the next guest sees. Reputation and availability are not reporting — they are inputs.</p>
+  </section>
+
+  <!-- ============ LAYERS ============ -->
+  <section id="layers">
+    <p class="sec-n">02 — Architecture</p>
+    <h2>One core, two shells</h2>
+    <p class="sub">The web app and the Android app share types, validation, permissions, price logic, state and the API client. Only the view layer differs. If a business rule behaves differently on the two platforms, that is a bug, not a platform difference.</p>
+
+    <div class="layers">
+      <div class="layer">
+        <div class="layer-k">Shells</div>
+        <div>
+          <h4>View layer only — the sole per-platform code</h4>
+          <p>Next.js serves the guest site and the host dashboard. Expo/React Native serves Android with the same route tree, so one deep link resolves identically on both.</p>
+          <div class="pkgs"><span class="pkg">apps/web</span><span class="pkg">apps/mobile</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-k">Core</div>
+        <div>
+          <h4>Shared, platform-free, no JSX</h4>
+          <p>A screen calls a hook; the hook owns the query key, cache policy and refetch triggers. Responses are parsed against a schema at the boundary, never cast — schema drift fails loudly in one place instead of rendering <code>NaN</code> in a payout column.</p>
+          <div class="pkgs"><span class="pkg">contracts</span><span class="pkg">api</span><span class="pkg">domain</span><span class="pkg">state</span><span class="pkg">modules</span><span class="pkg">i18n</span><span class="pkg">config</span><span class="pkg">ui-tokens</span></div>
+        </div>
+      </div>
+      <div class="layer">
+        <div class="layer-k">Backend</div>
+        <div>
+          <h4>Postgres + row-level security, workers, realtime</h4>
+          <p>Aggregates are precomputed nightly so no dashboard screen runs a <code>GROUP BY</code> over reservations at read time. Realtime events patch the client cache in place; they never trigger a blind refetch, which is what makes dashboards feel unstable.</p>
+          <div class="pkgs"><span class="pkg">postgres + RLS</span><span class="pkg">edge functions</span><span class="pkg">realtime</span><span class="pkg">storage</span><span class="pkg">workers</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rule-strip"><b>The boundary rule.</b> The client may display anything; it may decide almost nothing. Price, fees, taxes, payouts, whether dates are bookable, whether a reservation may change state, and who may do what are all computed server-side. A client-side calculation exists only as a provisional preview the server response replaces.</div>
+  </section>
+
+  <!-- ============ MODULARITY ============ -->
+  <section id="modular">
+    <p class="sec-n">03 — Modularity</p>
+    <h2>What “nothing hard-coded” actually means</h2>
+    <p class="sub">This is the requirement most rebuilds quietly fail. Five categories of thing move out of components and into data.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Category</th><th>Lives in</th><th>Consequence when done right</th></tr></thead>
+        <tbody>
+          <tr><td><b>Labels &amp; copy</b></td><td class="mono">packages/i18n</td><td>Every quoted string in the spec is a key. A new locale is a file, not a sweep.</td></tr>
+          <tr><td><b>Taxonomies</b></td><td class="mono">taxonomy_* tables</td><td>Amenities, property types, cancellation policies, house rules, block reasons, review categories. A new amenity is an <code>INSERT</code>, not a deploy.</td></tr>
+          <tr><td><b>Money rules</b></td><td class="mono">config + server quote</td><td>No fee percentage or tax rate in a component. Yesterday's booking is immune to today's fee change because its quote is frozen.</td></tr>
+          <tr><td><b>Sections &amp; nav</b></td><td class="mono">module registry</td><td>The shell has no list of sections and no route table. Removing Insights is deleting one file.</td></tr>
+          <tr><td><b>Varying behaviour</b></td><td class="mono">flags + capabilities</td><td>Instant Book, Smart Pricing, teams, channel sync. Screens read capability rather than assuming it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule-strip" style="border-left-color:var(--host);background:var(--host-soft)"><b>The trap.</b> The natural way to build the Today screen is a hand-written stack of widgets importing from Calendar, Inbox and Earnings. That one decision un-modularises the whole dashboard. Instead Today renders <code>registry.collectTodayCards(ctx)</code> — each module contributes its own cards with a priority and a tone, and Today sorts and lays them out without knowing what any of them are.</div>
+  </section>
+
+  <!-- ============ SURFACES ============ -->
+  <section id="surfaces">
+    <p class="sec-n">04 — Screen inventory</p>
+    <h2>Every section, what it is for, and what it touches</h2>
+    <p class="sub">Filter by side of the system, and switch the platform note between web and Android. Full control-by-control detail for each of these lives in <code>docs/03</code>, <code>docs/04</code> and <code>docs/05</code> in the repository.</p>
+
+    <div class="controls">
+      <div class="cgroup">
+        <span>Side</span>
+        <div class="seg" role="group" aria-label="Filter by side of the system">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="guest" aria-pressed="false">Guest</button>
+          <button type="button" data-filter="host" aria-pressed="false">Host</button>
+        </div>
+      </div>
+      <div class="cgroup">
+        <span>Platform note</span>
+        <div class="seg" role="group" aria-label="Switch platform note">
+          <button type="button" data-plat="web" aria-pressed="true">Web</button>
+          <button type="button" data-plat="android" aria-pressed="false">Android</button>
+        </div>
+      </div>
+      <span class="count" id="count" aria-live="polite">25 screens</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- ============ CALENDAR ============ -->
+  <section id="calendar">
+    <p class="sec-n">05 — The densest screen</p>
+    <h2>Calendar day states</h2>
+    <p class="sub">The calendar is where hosts spend most of their time and where most rebuilds go wrong. Two rules carry it: every state pairs colour with a pattern and a text label so meaning never depends on colour alone, and every cell can explain <em>why</em> it is what it is — the <code>source</code> column on <code>calendar_days</code> records whether a price came from the base rate, a rule, smart pricing, a manual edit or an import.</p>
+
+    <div class="cal">
+      <div class="cell"><div class="swatch sw-avail"><em>$182</em></div><b>Available</b><span class="d">Bookable. Price shown bottom-left.</span></div>
+      <div class="cell"><div class="swatch sw-booked"><em>Dana R.</em></div><b>Booked</b><span class="d">Bar spans noon-to-noon so back-to-back stays read correctly.</span></div>
+      <div class="cell"><div class="swatch sw-blocked"><em>&nbsp;</em></div><b>Blocked by host</b><span class="d">Reason from taxonomy, shown on hover.</span></div>
+      <div class="cell"><div class="swatch sw-rule"><em>&nbsp;</em></div><b>Blocked by rule</b><span class="d">Prep time, advance notice or booking window. Lock icon.</span></div>
+      <div class="cell"><div class="swatch sw-custom"><em>$240</em></div><b>Custom price</b><span class="d">Accent colour plus a dot. Tooltip names the source.</span></div>
+      <div class="cell"><div class="swatch sw-sel"><em>6 nights</em></div><b>Selected</b><span class="d">Opens the editor sidebar (web) or bottom sheet (Android).</span></div>
+      <div class="cell"><div class="swatch sw-today"><em>Today</em></div><b>Today</b><span class="d">Ring outline. Anchor for the jump-to-today control.</span></div>
+      <div class="cell"><div class="swatch sw-past"><em>$165</em></div><b>Past</b><span class="d">Dimmed, not selectable, retained for history.</span></div>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Interaction</th><th>Web</th><th>Android</th></tr></thead>
+        <tbody>
+          <tr><td>Select one day</td><td>Click</td><td>Tap → sheet rises to 40%</td></tr>
+          <tr><td>Select a range</td><td>Click-drag, or shift-click</td><td>Tap-drag, or range toggle + second tap</td></tr>
+          <tr><td>Non-contiguous select</td><td>⌘/Ctrl-click</td><td>Long-press to enter multi-select</td></tr>
+          <tr><td>Edit the selection</td><td>Right sidebar</td><td>Bottom sheet, drag to expand full-height</td></tr>
+          <tr><td>Open a reservation</td><td>Click the booking bar</td><td>Tap the booking bar</td></tr>
+          <tr><td>Whole-portfolio view</td><td>Multi-calendar grid, frozen listing column</td><td>Per-listing list with occupancy strip — a grid is not usable at phone width</td></tr>
+          <tr><td>Keyboard</td><td>Arrows move · space selects · shift+arrow extends · Esc clears</td><td>TalkBack linear order per week</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ CLICKS ============ -->
+  <section id="clicks">
+    <p class="sec-n">06 — Click graph</p>
+    <h2>Where the primary actions land</h2>
+    <p class="sub">Every action below is specified with its destination, its side effects, and what it invalidates in the cache. The third column is the part that is normally discovered late — cross-section coupling is what makes a dashboard feel coherent or broken.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Action</th><th>Destination / effect</th><th>Invalidates</th></tr></thead>
+        <tbody>
+          <tr><td><b>Today ▸ Accept request</b></td><td>Reservation confirmed, card dissolves, toast links to the reservation</td><td class="mono">reservation · reservations · calendar · todayFeed · threads · earnings · performance</td></tr>
+          <tr><td><b>Today ▸ Decline</b></td><td>Reason sheet, then a confirm that states the acceptance-rate impact in numbers</td><td class="mono">reservation · todayFeed · performance</td></tr>
+          <tr><td><b>Calendar ▸ Save selection</b></td><td>Optimistic write with a 10-second undo toast</td><td class="mono">calendar (affected months) · listing · todayFeed</td></tr>
+          <tr><td><b>Listing editor ▸ any field</b></td><td>Autosaves on blur, inline “Saved”, completeness ring updates</td><td class="mono">listing · listings · search index</td></tr>
+          <tr><td><b>Inbox ▸ Send message</b></td><td>Optimistic bubble, delivery state resolves</td><td class="mono">thread · threads · todayFeed (SLA cards)</td></tr>
+          <tr><td><b>Reservation ▸ Cancel</b></td><td>Reason, then a penalty preview showing the exact refund and the rate change, then confirm</td><td class="mono">reservation · calendar · tasks · earnings · performance</td></tr>
+          <tr><td><b>Reservation ▸ Change</b></td><td>Alteration flow → new server quote → guest approval</td><td class="mono">reservation · calendar · earnings</td></tr>
+          <tr><td><b>Insights ▸ Opportunity CTA</b></td><td>The exact screen that fixes it, with state prefilled</td><td class="mono">—</td></tr>
+          <tr><td><b>Task ▸ Complete item</b></td><td>Optimistic tick; photo uploads in the background with retry</td><td class="mono">tasks · todayFeed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ DATA ============ -->
+  <section id="data">
+    <p class="sec-n">07 — Data model</p>
+    <h2>58 tables in ten domains</h2>
+    <p class="sub">Two rows anchor everything — <code>listings</code> on the supply side and <code>reservations</code> on the demand side. Highlighted below. Money is never a float: an amount is always <code>amount_minor bigint</code> with its <code>currency</code> stored beside it.</p>
+
+    <div class="dgrid">
+      <div class="dgroup"><h4>Identity <i>7</i></h4><ul><li>users</li><li>user_profiles</li><li>identity_documents</li><li>organizations</li><li>org_members</li><li>roles</li><li>role_permissions</li></ul></div>
+      <div class="dgroup"><h4>Property <i>10</i></h4><ul><li>properties</li><li class="hot">listings</li><li>listing_photos</li><li>listing_rooms</li><li>listing_amenities</li><li>listing_house_rules</li><li>listing_safety_items</li><li>listing_arrival_guide</li><li>listing_translations</li><li>listing_channels</li></ul></div>
+      <div class="dgroup"><h4>Availability &amp; price <i>5</i></h4><ul><li class="hot">calendar_days</li><li>pricing_rules</li><li>pricing_settings</li><li>availability_rules</li><li>blocked_dates</li></ul></div>
+      <div class="dgroup"><h4>Discovery <i>5</i></h4><ul><li>search_queries</li><li>saved_searches</li><li>wishlists</li><li>wishlist_items</li><li>listing_search_index</li></ul></div>
+      <div class="dgroup"><h4>Booking <i>5</i></h4><ul><li class="hot">reservations</li><li class="hot">quotes</li><li>reservation_guests</li><li>reservation_alterations</li><li>cancellation_policies</li></ul></div>
+      <div class="dgroup"><h4>Messaging <i>6</i></h4><ul><li>threads</li><li>thread_participants</li><li>messages</li><li>message_templates</li><li>scheduled_messages</li><li>message_sends</li></ul></div>
+      <div class="dgroup"><h4>Money <i>7</i></h4><ul><li>payments</li><li>payouts</li><li>payout_methods</li><li class="hot">transactions</li><li>resolutions</li><li>tax_documents</li><li>taxes</li></ul></div>
+      <div class="dgroup"><h4>Reputation <i>4</i></h4><ul><li>reviews</li><li>review_category_ratings</li><li>review_responses</li><li class="hot">host_performance_snapshots</li></ul></div>
+      <div class="dgroup"><h4>Operations <i>5</i></h4><ul><li>tasks</li><li>task_checklist_items</li><li>task_rules</li><li>inventory_items</li><li>supply_logs</li></ul></div>
+      <div class="dgroup"><h4>Platform <i>7</i></h4><ul><li>taxonomy_*</li><li>feature_flags</li><li>org_capabilities</li><li>notifications</li><li>notification_preferences</li><li>audit_log</li><li>webhook_events</li></ul></div>
+    </div>
+
+    <div class="rule-strip"><b>Reservation lifecycle</b> is a state machine in <code>packages/domain</code>, never a scatter of boolean columns:<br><code style="font-size:12.5px">inquiry → request_pending → accepted → confirmed → in_progress → completed → reviewed</code>, with <code>declined</code>, <code>expired</code>, <code>cancelled_by_guest</code> and <code>cancelled_by_host</code> as terminal branches. Every transition is validated server-side and written to <code>audit_log</code>.</div>
+  </section>
+
+  <!-- ============ DELTAS ============ -->
+  <section id="deltas">
+    <p class="sec-n">08 — Platform deltas</p>
+    <h2>What changes on Android, and why</h2>
+    <p class="sub">The list is deliberately short. Everything not on it is shared — and the reasons matter more than the mappings, because they are what let you make the same call for a screen not yet designed.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Web</th><th>Android</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Header navigation</td><td>Bottom tab bar, 5 targets</td><td>Thumb reach; a sixth tab is a menu</td></tr>
+          <tr><td>Hover states</td><td>Long-press</td><td>No pointer exists</td></tr>
+          <tr><td>Right sidebars</td><td>Bottom sheets</td><td>Vertical space is the scarce axis</td></tr>
+          <tr><td>Modals</td><td>Full-screen pushes</td><td>The back gesture must always work</td></tr>
+          <tr><td>Tables</td><td>Cards</td><td>Horizontal scroll is hostile on a phone</td></tr>
+          <tr><td>Multi-calendar grid</td><td>Per-listing list + occupancy strip</td><td>A grid is unreadable at phone width</td></tr>
+          <tr><td>Save buttons</td><td>Autosave + sheet dismissal</td><td>Interruption is the norm on mobile</td></tr>
+          <tr><td>Assumed online</td><td>Offline-first with a replay queue</td><td>Hosts and cleaners work in basements and stairwells</td></tr>
+          <tr><td>Toasts</td><td>Toasts + actionable push notifications</td><td>Accept/Decline and Reply inline from the shade</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule-strip" style="border-left-color:var(--guest);background:var(--guest-soft)"><b>The offline set is specific, not universal.</b> Four things must work with no signal because they are needed exactly when there is none: arrival guides, today's reservations, task checklists, and message drafts. Writes queue with idempotency keys and replay in order; on conflict the server wins for calendar and price, and a toast offers to review.</div>
+  </section>
+
+  <!-- ============ ORDER ============ -->
+  <section id="order">
+    <p class="sec-n">09 — Build order</p>
+    <h2>The sequence that avoids retrofits</h2>
+    <p class="sub">Ordered by what unblocks the most downstream work, not by what is most visible. The first three steps produce no screens and are the difference between a system that stays modular and one that does not.</p>
+
+    <div class="steps">
+      <div class="step"><div class="step-n">01</div><div><h4>Contracts and taxonomies</h4><p>Zod schemas for every entity, and the <code>taxonomy_*</code> tables seeded. Nothing else can be built correctly first, because every screen and every endpoint derives its shape from here.</p><p class="out"><b>Done when</b> a new amenity requires zero code changes.</p></div></div>
+      <div class="step"><div class="step-n">02</div><div><h4>Identity, orgs and the permission matrix</h4><p>Roles as rows, permissions as rows, RLS on every table. Retrofitting multi-property, multi-user access onto a single-host assumption is the most expensive mistake available in this domain.</p><p class="out"><b>Done when</b> <code>can(user, action, resource)</code> is the only authorisation call in the codebase.</p></div></div>
+      <div class="step"><div class="step-n">03</div><div><h4>The module registry and the empty shell</h4><p>Web shell and Expo shell rendering nav, routes and Today entirely from the registry, with zero modules registered. Both apps should build and show an empty dashboard.</p><p class="out"><b>Done when</b> adding a section is one file plus one <code>register()</code> line.</p></div></div>
+      <div class="step"><div class="step-n">04</div><div><h4>Listings and the editor</h4><p>Properties, listings, photos, rooms, amenities, rules, safety, arrival guide. The autosave editor and the create-listing flow. Supply has to exist before anything can be sold.</p><p class="out"><b>Done when</b> a listing reaches 100% completeness and previews as a guest page.</p></div></div>
+      <div class="step"><div class="step-n">05</div><div><h4>Calendar, pricing rules and quotes</h4><p><code>calendar_days</code>, the rule engine, and the server quote. Build the quote before the booking flow — the booking flow is a thin wrapper around it, and every money bug not caught here surfaces later as a payout dispute.</p><p class="out"><b>Done when</b> a quote is reproducible, frozen, and explains every line item.</p></div></div>
+      <div class="step"><div class="step-n">06</div><div><h4>Search and the public listing page</h4><p>The materialised search index, filters, map, and the guest listing page. This is the first screen anyone outside the team will judge.</p><p class="out"><b>Done when</b> a shared URL reproduces the exact result set.</p></div></div>
+      <div class="step"><div class="step-n">07</div><div><h4>Booking, reservations and the state machine</h4><p>Checkout, payments, the lifecycle, and the reservation detail screen. The loop from section 01 closes here — the first host action items appear on Today.</p><p class="out"><b>Done when</b> every transition is server-validated and audited.</p></div></div>
+      <div class="step"><div class="step-n">08</div><div><h4>Messaging, then automation</h4><p>Threads, realtime, templates, then scheduled messages. Response rate is a ranked metric, so the SLA indicator ships with the inbox rather than after it.</p><p class="out"><b>Done when</b> system events read inline in the thread history.</p></div></div>
+      <div class="step"><div class="step-n">09</div><div><h4>Money and reputation</h4><p>The ledger, payouts, payout methods, tax documents; reviews with the double-blind release, and the nightly performance rollup that every dashboard metric reads from.</p><p class="out"><b>Done when</b> no dashboard screen aggregates at read time.</p></div></div>
+      <div class="step"><div class="step-n">10</div><div><h4>Insights, tasks, teams, channels</h4><p>The sections that make it a business tool rather than a booking form. Each is now a registry entry against systems that already exist, which is the payoff for steps 01–03.</p><p class="out"><b>Done when</b> each ships without touching the shell.</p></div></div>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Full control-by-control detail in the repository:</span>
+    <span class="mono">docs/01 architecture · 02 data model · 03 guest front end · 04 host dashboard · 05 Android · 06 navigation · 07 data flow · 08 design system</span>
+  </div>
+</footer>
+
+<script>
+const SCREENS = [
+  // ---- GUEST ----
+  {s:'guest',n:'Home / Explore',r:'/',w:'Inspire, then get the user into a search.',
+   c:'Category chips · listing grid with photo carousels · wishlist hearts · “display total before taxes” toggle · currency and language picker',
+   t:['listing_search_index','wishlists','taxonomy_*'],
+   web:'Sticky header; search collapses to a pill past 80px of scroll.',
+   and:'Pill only; tapping pushes a full-screen search sheet.'},
+  {s:'guest',n:'Search results',r:'/s/[location]',w:'Narrow thousands of listings to a shortlist.',
+   c:'Filters modal (type, price histogram, rooms, amenities, booking options, accessibility, host language) · sort · map with price bubbles · “search as I move the map”',
+   t:['listing_search_index','search_queries','calendar_days'],
+   web:'Split view — list left, sticky map right; hovering a card highlights its bubble.',
+   and:'Single column feed with a Map FAB; map mode shows a synced bottom carousel.'},
+  {s:'guest',n:'Listing detail',r:'/rooms/[slug]',w:'Convert. The densest page on the guest side.',
+   c:'Photo tour by room · amenities · availability calendar · reviews with six category bars · approximate map · host card · sticky booking card with server-priced breakdown',
+   t:['listings','listing_photos','listing_rooms','reviews','calendar_days','quotes'],
+   web:'Two columns; the booking card is sticky in the right rail.',
+   and:'Full-bleed photo pager; booking card becomes a fixed bottom bar.'},
+  {s:'guest',n:'Checkout',r:'/book/stays/[id]',w:'Take payment with zero surprises.',
+   c:'Trip summary with per-field edit · required verifications · payment plan · payment method · coupons · the actual cancellation dates · ground rules · confirm',
+   t:['reservations','quotes','payments','threads'],
+   web:'Anchored scrolling sections, not a wizard; summary sticky at right.',
+   and:'Same sections stacked; sticky total bar with the confirm action.'},
+  {s:'guest',n:'Trips',r:'/trips · /trips/[code]',w:'Everything needed during a stay.',
+   c:'Status banner · exact address and directions · arrival guide · wifi and door code with copy buttons · price breakdown and receipt · change · cancel with the exact refund shown',
+   t:['reservations','listing_arrival_guide','quotes','payments'],
+   web:'Two-column detail with a sticky action rail.',
+   and:'Arrival guide, codes and today’s trip are cached for offline — needed exactly when signal is worst.'},
+  {s:'guest',n:'Wishlists',r:'/wishlists',w:'Collect and compare candidates.',
+   c:'Collage cards · list plus map · per-item notes · drag reorder · collaborators · apply dates to price the whole list',
+   t:['wishlists','wishlist_items'],
+   web:'Grid of collages; detail is list + map side by side.',
+   and:'Single column; map is a toggle.'},
+  {s:'guest',n:'Guest messages',r:'/messages',w:'Talk to hosts, with trip context attached.',
+   c:'Thread list with unread state · reservation context header · attachments · templates',
+   t:['threads','messages','reservations'],
+   web:'Two-pane list and conversation.',
+   and:'Stacked; keyboard-avoiding composer, attachment sheet.'},
+  {s:'guest',n:'Public profile',r:'/users/[id]',w:'Establish trust in both directions.',
+   c:'Verifications · reviews written and received · listings hosted · about, work, languages',
+   t:['user_profiles','reviews','listings'],
+   web:'Two columns.',and:'Single column with a sticky name header.'},
+  {s:'guest',n:'Account settings',r:'/account-settings/*',w:'Everything about the person, not the trip.',
+   c:'Personal info · login and security with 2FA and devices · payments and payouts · taxes · notification matrix · privacy · global preferences',
+   t:['users','payout_methods','notification_preferences'],
+   web:'Row grid → detail pages, with per-field inline editing.',
+   and:'Rows push screens; fields open sheets.'},
+  {s:'guest',n:'Auth',r:'/login · /signup',w:'Get in without losing intent.',
+   c:'Phone-first with country selector · OTP · social and email alternatives · sign-up collects name, birthdate, email, consent',
+   t:['users'],
+   web:'Modal over the page so booking intent survives.',
+   and:'Full screen with the return route preserved.'},
+
+  // ---- HOST ----
+  {s:'host',n:'Today',r:'/hosting',w:'Answer “what needs me right now?” in under three seconds.',
+   c:'Needs-attention cards with countdowns and inline Accept/Decline/Reply · reservation tab strip (checking out, currently hosting, arriving soon, upcoming, pending review) · rule-generated next steps · tips feed',
+   t:['reservations','threads','reviews','payouts','notifications'],
+   web:'Four stacked blocks; cards contributed by every module via the registry.',
+   and:'Vertical card feed; needs-attention cards swipe right to act, left to snooze, both with undo.'},
+  {s:'host',n:'Calendar',r:'/hosting/calendar',w:'The single place availability and price are controlled.',
+   c:'Month / year / list views · click-drag range select · editor with availability, price, apply-to recurrence, min/max nights, closed to arrival or departure, note · settings accordion · iCal sync',
+   t:['calendar_days','blocked_dates','availability_rules','pricing_rules','pricing_settings'],
+   web:'Grid canvas with a right editing sidebar; multi-calendar grid for the whole portfolio.',
+   and:'Continuously scrolling month list; tap raises a bottom sheet that drags to full height. Agenda view often beats the grid on a phone.'},
+  {s:'host',n:'Listings index',r:'/hosting/listings',w:'The inventory.',
+   c:'Status pills that explain their search consequence · completeness ring · bulk select for status, pricing rules, co-hosts · duplicate · preview as guest · transfer ownership',
+   t:['listings','properties','host_performance_snapshots'],
+   web:'Table or grid toggle with sortable columns.',
+   and:'Card list; bulk actions via long-press multi-select.'},
+  {s:'host',n:'Listing editor',r:'/hosting/listings/[id]/editor',w:'Every attribute, editable without ceremony.',
+   c:'Ten section groups: photo tour and rooms · basics · amenities · location · pricing · availability · policies and rules · safety · arrival guide with release timing · status',
+   t:['listings','listing_photos','listing_amenities','listing_house_rules','listing_arrival_guide'],
+   web:'Left rail of section cards with completion ticks; autosave per field, no global save button.',
+   and:'Section rows push full screens; native photo picker with per-file upload progress and long-press reorder.'},
+  {s:'host',n:'Create listing',r:'/hosting/listings/new',w:'Twelve guided steps, resumable from step one.',
+   c:'Property type · room type · address · basics · amenities · photos · title · description · highlights · booking type · pricing · review and publish',
+   t:['listings','properties','listing_photos'],
+   web:'Bottom bar with back, progress and next; save and exit persists a draft.',
+   and:'Same steps as full screens; hardware back maps to the previous step.'},
+  {s:'host',n:'Inbox',r:'/hosting/inbox',w:'Every conversation with its reservation attached.',
+   c:'Folders and filters · SLA indicator that reddens as the response clock runs · pinned Accept/Decline bar for pending requests · saved replies with variable substitution · translate · schedule send',
+   t:['threads','messages','message_templates','reservations'],
+   web:'Three panes — folders, thread list, conversation with a context rail.',
+   and:'List → conversation; context header collapses; saved replies open in a sheet.'},
+  {s:'host',n:'Scheduled messages',r:'/hosting/inbox/scheduled',w:'Automate the messages every stay needs.',
+   c:'Trigger (booking confirmed, N days before check-in, check-in day, night before checkout, after checkout) · send time in the listing’s timezone · variable picker with live preview against a real reservation · conditions · send history',
+   t:['scheduled_messages','message_sends','message_templates'],
+   web:'List plus editor with a live preview pane.',and:'Full-screen editor; preview is a tab.'},
+  {s:'host',n:'Insights',r:'/hosting/insights',w:'Explain performance, then point at the fix.',
+   c:'KPI tiles with deltas and sparklines · earnings and occupancy charts · ranked opportunity cards with evidence and a deep-linked CTA · review themes · Superhost progress rings · market percentiles · CSV and PDF export',
+   t:['host_performance_snapshots','reservations','transactions','reviews'],
+   web:'Five tabs with a date range and compare-to-previous toggle.',
+   and:'Single-metric cards with sparklines; tapping opens the full chart full-screen.'},
+  {s:'host',n:'Earnings',r:'/hosting/earnings',w:'What was earned, what is coming, what tax wants.',
+   c:'Paid out / upcoming / expected band with year-over-year deltas · monthly bars with prior-year overlay · gross-to-net waterfall · upcoming and completed payout tables · payout methods and routing · tax documents',
+   t:['transactions','payouts','payout_methods','tax_documents'],
+   web:'Charts plus expandable payout tables.',
+   and:'Summary cards; tables become expandable rows.'},
+  {s:'host',n:'Transaction history',r:'/hosting/transaction-history',w:'The full ledger, exportable.',
+   c:'Completed / upcoming / gross earnings tabs · filters by date, listing, type, currency · columns down to service fee, taxes, net and payout reference · CSV export',
+   t:['transactions','payouts','reservations'],
+   web:'Dense sortable table.',and:'Row cards with an expandable breakdown.'},
+  {s:'host',n:'Reservations',r:'/hosting/reservations/[code]',w:'The most-linked-to screen in the dashboard.',
+   c:'Status and confirmation code · guest verifications and history · full payout breakdown · message · send check-in info · request money · change · cancel with the penalty shown before confirming · event timeline from the audit log',
+   t:['reservations','quotes','payments','payouts','audit_log'],
+   web:'Two columns with a sticky action rail.',
+   and:'Stacked sections; actions in a bottom sheet.'},
+  {s:'host',n:'Reviews',r:'/hosting/reviews',w:'Reputation, and the response window.',
+   c:'Summary band with six category averages · filters by rating and response state · respond once, editable for 48h · report a review · awaiting-review cards with days remaining · guest review form with category ratings and a would-host-again recommendation',
+   t:['reviews','review_category_ratings','review_responses'],
+   web:'Filtered list with an inline response composer.',
+   and:'Cards; responding pushes a composer screen.'},
+  {s:'host',n:'Tasks',r:'/hosting/tasks',w:'Turnovers and maintenance, mobile-first by design.',
+   c:'List / board / calendar views · checklist items that can require a photo · linked reservation with the checkout time · cost · automation rules that fire tasks on checkout',
+   t:['tasks','task_checklist_items','task_rules'],
+   web:'Board and table views for planning.',
+   and:'The primary surface — offline checklists, camera capture, background photo upload with retry.'},
+  {s:'host',n:'Teams',r:'/hosting/teams',w:'Delegate without over-granting.',
+   c:'Members table with role and listing scope · invite by email · permissions matrix rendered from role_permissions, not code · per-listing co-host grants that override org role · activity log',
+   t:['org_members','roles','role_permissions','listing_collaborators','audit_log'],
+   web:'Table plus an editable roles × permissions matrix.',
+   and:'Member cards; the matrix is read-only at phone width.'},
+  {s:'host',n:'Settings',r:'/hosting/settings/*',w:'Everything that configures the rest.',
+   c:'Account · payments and payouts · taxes · notification matrix across in-app, push, email and SMS · hosting defaults · professional tools as capability toggles · connected apps, channels, API keys, webhooks and sync logs',
+   t:['users','org_capabilities','feature_flags','notification_preferences','listing_channels'],
+   web:'Grouped rows → detail panes.',and:'Rows push screens; toggles act inline.'}
+];
+
+const grid = document.getElementById('grid');
+const countEl = document.getElementById('count');
+let plat = 'web';
+
+function render(){
+  grid.innerHTML = SCREENS.map((x,i)=>`
+    <article class="card s-${x.s}" data-side="${x.s}">
+      <div class="card-top">
+        <div>
+          <h4>${x.n}</h4>
+          <p class="route">${x.r}</p>
+        </div>
+        <span class="tag t-${x.s}">${x.s}</span>
+      </div>
+      <p class="why">${x.w}</p>
+      <dl>
+        <dt>Controls</dt><dd>${x.c}</dd>
+        <dt>Tables</dt><dd class="tbls">${x.t.map(t=>`<span>${t}</span>`).join('')}</dd>
+      </dl>
+      <p class="plat"><b>${plat==='web'?'Web':'Android'}</b><span>${plat==='web'?x.web:x.and}</span></p>
+    </article>`).join('');
+  applyFilter(currentFilter);
+}
+
+let currentFilter='all';
+function applyFilter(f){
+  currentFilter=f;
+  let n=0;
+  grid.querySelectorAll('.card').forEach(c=>{
+    const show = f==='all' || c.dataset.side===f;
+    c.hidden = !show;
+    if(show) n++;
+  });
+  countEl.textContent = n + (n===1?' screen':' screens');
+}
+
+document.querySelectorAll('[data-filter]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-filter]').forEach(o=>o.setAttribute('aria-pressed', String(o===b)));
+    applyFilter(b.dataset.filter);
+  });
+});
+document.querySelectorAll('[data-plat]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-plat]').forEach(o=>o.setAttribute('aria-pressed', String(o===b)));
+    plat = b.dataset.plat;
+    render();
+  });
+});
+
+render();
+</script>
