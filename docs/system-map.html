@@ -8,6 +8,8 @@
   --guest:#2F6DA4; --guest-soft:#E4EDF5;
   --host:#8A6414; --host-soft:#F3EBDA;
   --core:#1C5D59; --core-soft:#DEEBE9;
+  --admin:#8A3D52; --admin-soft:#F4E6EA;
+  --field:#4C6B34; --field-soft:#E8EFE0;
   --danger:#9B3226; --ok:#2E6B3F;
   --shadow:0 1px 2px rgba(23,28,25,.06),0 8px 24px -12px rgba(23,28,25,.18);
   color-scheme:light;
@@ -20,6 +22,8 @@
     --guest:#7FB4E0; --guest-soft:#17293A;
     --host:#D9AC55; --host-soft:#2E2515;
     --core:#6FC3BC; --core-soft:#122E2C;
+    --admin:#E195AA; --admin-soft:#33191F;
+    --field:#A8C983; --field-soft:#1D2715;
     --danger:#E08A7D; --ok:#7FC195;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
     color-scheme:dark;
@@ -32,6 +36,8 @@
   --guest:#7FB4E0; --guest-soft:#17293A;
   --host:#D9AC55; --host-soft:#2E2515;
   --core:#6FC3BC; --core-soft:#122E2C;
+  --admin:#E195AA; --admin-soft:#33191F;
+  --field:#A8C983; --field-soft:#1D2715;
   --danger:#E08A7D; --ok:#7FC195;
   --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.7);
   color-scheme:dark;
@@ -80,6 +86,8 @@ section > h2{font-size:29px;letter-spacing:-.024em}
 .t-guest{background:var(--guest-soft);color:var(--guest)}
 .t-host{background:var(--host-soft);color:var(--host)}
 .t-core{background:var(--core-soft);color:var(--core)}
+.t-admin{background:var(--admin-soft);color:var(--admin)}
+.t-field{background:var(--field-soft);color:var(--field)}
 
 /* ---------- the loop diagram ---------- */
 .loop{margin-top:26px;background:var(--raised);border:1px solid var(--rule);border-radius:6px;padding:30px;overflow-x:auto}
@@ -117,6 +125,8 @@ section > h2{font-size:29px;letter-spacing:-.024em}
 .card{border:1px solid var(--rule);border-left-width:3px;border-radius:5px;background:var(--raised);padding:17px 18px;box-shadow:var(--shadow)}
 .card.s-guest{border-left-color:var(--guest)}
 .card.s-host{border-left-color:var(--host)}
+.card.s-admin{border-left-color:var(--admin)}
+.card.s-field{border-left-color:var(--field)}
 .card[hidden]{display:none}
 .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:9px}
 .card h4{font-size:16.5px;letter-spacing:-.012em}
@@ -149,6 +159,30 @@ section > h2{font-size:29px;letter-spacing:-.024em}
 .sw-sel{background:var(--core-soft);box-shadow:inset 0 0 0 2px var(--core)}
 .cell b{display:block;font-size:13.5px;font-weight:600;margin-bottom:2px}
 .cell span.d{font-size:12.5px;color:var(--ink-3);line-height:1.45;display:block}
+
+.minih{font-size:17px;margin:34px 0 0;letter-spacing:-.015em}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:12px;margin-top:24px}
+.mode{border:1px solid var(--rule);border-top-width:3px;border-radius:5px;background:var(--raised);padding:15px 16px}
+.mode.m-guest{border-top-color:var(--guest)} .mode.m-host{border-top-color:var(--host)}
+.mode.m-field{border-top-color:var(--field)} .mode.m-core{border-top-color:var(--core)}
+.mode-k{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--ink-3);margin:0 0 11px}
+.tabs{display:flex;gap:3px;background:var(--sunk);border:1px solid var(--rule);border-radius:4px;padding:3px;margin-bottom:11px;overflow-x:auto}
+.tabs span{flex:1;text-align:center;font-size:11px;padding:5px 4px;border-radius:3px;background:var(--raised);color:var(--ink-2);white-space:nowrap}
+.tabs span:first-child{background:var(--ink);color:var(--paper);font-weight:500}
+.mode-d{margin:0;font-size:13.5px;color:var(--ink-2)}
+.twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.twocol .tablewrap{margin-top:18px}
+.twocol table{min-width:0}
+.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:10px;margin-top:20px}
+.bud{border:1px solid var(--rule);border-radius:5px;background:var(--raised);padding:14px 15px}
+.bud b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:23px;letter-spacing:-.02em;color:var(--core);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.bud span{font-size:12.5px;color:var(--ink-2);line-height:1.45;display:block}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:24px}
+.rung{border:1px solid var(--rule);border-radius:5px;background:var(--raised);padding:14px 15px;position:relative}
+.rung.rung-prod{border-color:var(--core);background:var(--core-soft)}
+.rung b{display:block;font-size:15px;font-family:"Bricolage Grotesque",sans-serif;margin-bottom:4px}
+.rung span{display:block;font-size:12.5px;color:var(--ink-2)}
+.rung i{font-family:"IBM Plex Mono",monospace;font-style:normal;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:7px;display:block}
 
 /* ---------- tables ---------- */
 .tablewrap{overflow-x:auto;margin-top:22px;border:1px solid var(--rule);border-radius:6px}
@@ -195,10 +229,10 @@ footer .mono{font-size:12px}
   <div class="wrap">
     <p class="eyebrow">PMS-ABN · Ground-up rebuild · Web + Android</p>
     <h1>Rental Platform System Map</h1>
-    <p class="lede">Every screen, every control, and every table behind an Airbnb-class rental platform — the <strong>public guest front end</strong> and the <strong>host dashboard</strong>, specified once and shipped to web and Android from one shared core.</p>
+    <p class="lede">Every screen, every control, and every table behind an Airbnb-class rental platform — the <strong>public guest front end</strong>, the <strong>host dashboard</strong>, the operator back-office and the field app — specified once and shipped to web and Android from one shared core.</p>
     <div class="mastmeta">
-      <span><b>Surfaces</b> &nbsp;Guest web · Host web · Expo/RN Android</span>
-      <span><b>Sections</b> &nbsp;15 host · 10 guest</span>
+      <span><b>Surfaces</b> &nbsp;Guest web · Host web · Admin web · Android</span>
+      <span><b>Scope</b> &nbsp;36 sections mapped · 104 Android screen specs</span>
       <span><b>Tables</b> &nbsp;58 across 10 domains</span>
     </div>
   </div>
@@ -214,6 +248,9 @@ footer .mono{font-size:12px}
     <a href="#surfaces">Screen inventory</a>
     <a href="#calendar">Calendar states</a>
     <a href="#clicks">Click graph</a>
+    <div class="gap"></div>
+    <a href="#android">Android app</a>
+    <a href="#play">Google Play</a>
     <div class="gap"></div>
     <a href="#data">Data model</a>
     <a href="#deltas">Web ↔ Android</a>
@@ -367,7 +404,7 @@ footer .mono{font-size:12px}
   <section id="surfaces">
     <p class="sec-n">04 — Screen inventory</p>
     <h2>Every section, what it is for, and what it touches</h2>
-    <p class="sub">Filter by side of the system, and switch the platform note between web and Android. Full control-by-control detail for each of these lives in <code>docs/03</code>, <code>docs/04</code> and <code>docs/05</code> in the repository.</p>
+    <p class="sub">Filter by side of the system, and switch the platform note between web and Android. Control-by-control detail lives in <code>docs/03</code>, <code>04</code>, <code>09</code> and <code>10</code>; the 110 individual Android screen specs are in <code>docs/11</code> and <code>docs/12</code>.</p>
 
     <div class="controls">
       <div class="cgroup">
@@ -376,6 +413,8 @@ footer .mono{font-size:12px}
           <button type="button" data-filter="all" aria-pressed="true">All</button>
           <button type="button" data-filter="guest" aria-pressed="false">Guest</button>
           <button type="button" data-filter="host" aria-pressed="false">Host</button>
+          <button type="button" data-filter="admin" aria-pressed="false">Admin</button>
+          <button type="button" data-filter="field" aria-pressed="false">Field</button>
         </div>
       </div>
       <div class="cgroup">
@@ -385,7 +424,7 @@ footer .mono{font-size:12px}
           <button type="button" data-plat="android" aria-pressed="false">Android</button>
         </div>
       </div>
-      <span class="count" id="count" aria-live="polite">25 screens</span>
+      <span class="count" id="count" aria-live="polite">36 screens</span>
     </div>
 
     <div class="grid" id="grid"></div>
@@ -470,9 +509,123 @@ footer .mono{font-size:12px}
     <div class="rule-strip"><b>Reservation lifecycle</b> is a state machine in <code>packages/domain</code>, never a scatter of boolean columns:<br><code style="font-size:12.5px">inquiry → request_pending → accepted → confirmed → in_progress → completed → reviewed</code>, with <code>declined</code>, <code>expired</code>, <code>cancelled_by_guest</code> and <code>cancelled_by_host</code> as terminal branches. Every transition is validated server-side and written to <code>audit_log</code>.</div>
   </section>
 
+
+  <!-- ============ ANDROID ============ -->
+  <section id="android">
+    <p class="sec-n">08 — The Android app</p>
+    <h2>One app, three modes, 104 specified screens</h2>
+    <p class="sub">Every screen in the app has an ID, a route, and a specification of its app bar, body, every control, its gestures, its four required states and its exits. The catalog is <code>docs/11</code> (system + traveller) and <code>docs/12</code> (hosting); the field mode is <code>docs/10</code>.</p>
+
+    <div class="modes">
+      <div class="mode m-guest">
+        <p class="mode-k">Travelling · TRV</p>
+        <div class="tabs"><span>Explore</span><span>Wishlists</span><span>Trips</span><span>Messages</span><span>Profile</span></div>
+        <p class="mode-d">36 screens. Search sheet, filters, listing detail with a sticky reserve bar, checkout, trips with an offline-cached arrival guide.</p>
+      </div>
+      <div class="mode m-host">
+        <p class="mode-k">Hosting · HST</p>
+        <div class="tabs"><span>Today</span><span>Calendar</span><span>Listings</span><span>Messages</span><span>Menu</span></div>
+        <p class="mode-d">38 screens plus the ten listing-editor sub-screens. Swipeable action queue, continuously scrolling calendar with a drag-to-expand editor sheet, the ten-section listing editor, insights, earnings, tasks.</p>
+      </div>
+      <div class="mode m-field">
+        <p class="mode-k">Field · FLD</p>
+        <div class="tabs"><span>Schedule</span><span>Tasks</span><span>Profile</span></div>
+        <p class="mode-d">6 screens, deliberately few. A field worker has one job and the UI should not imply otherwise.</p>
+      </div>
+      <div class="mode m-core">
+        <p class="mode-k">System &amp; auth · SYS</p>
+        <div class="tabs"><span>Splash</span><span>Auth</span><span>Primers</span><span>Notifications</span><span>Search</span></div>
+        <p class="mode-d">14 screens shared by all modes, including permission primers, the mode switcher, offline and force-update.</p>
+      </div>
+    </div>
+
+    <h3 class="minih">The offline contract</h3>
+    <p class="sub">The set is specific, not universal. These four things must work with no signal because they are needed exactly when there is none.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Data</th><th>Policy</th><th>On conflict</th></tr></thead>
+        <tbody>
+          <tr><td>Arrival guides &amp; access codes</td><td>Always cached, encrypted at rest, excluded from logs and screenshots</td><td class="mono">read-only</td></tr>
+          <tr><td>Today's &amp; tomorrow's reservations</td><td>Prefetched on open and on a background schedule</td><td class="mono">server wins</td></tr>
+          <tr><td>Assigned task checklists</td><td>Fully offline including ticks and camera capture</td><td class="mono">last-write-wins per item</td></tr>
+          <tr><td>Message drafts &amp; sends</td><td>Queued with idempotency keys, replayed in order</td><td class="mono">always accepted</td></tr>
+          <tr><td>Calendar &amp; price edits</td><td>Optimistic, queued, replayed</td><td class="mono">server wins + “Review changes”</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="minih">Push channels &amp; runtime permissions</h3>
+    <div class="twocol">
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Channel</th><th>Importance</th></tr></thead>
+          <tbody>
+            <tr><td>Booking request expiring, safety</td><td class="mono">HIGH</td></tr>
+            <tr><td>Reservations, messages, tasks, money</td><td class="mono">DEFAULT</td></tr>
+            <tr><td>Insights &amp; weekly summary</td><td class="mono">LOW</td></tr>
+            <tr><td>Marketing</td><td class="mono">MIN · opt-in</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Permission</th><th>Asked when</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">POST_NOTIFICATIONS</td><td>First booking or host action — never at launch</td></tr>
+            <tr><td class="mono">LOCATION</td><td>Tapping “Nearby” or a map</td></tr>
+            <tr><td class="mono">CAMERA</td><td>First photo capture</td></tr>
+            <tr><td class="mono">READ_MEDIA_IMAGES</td><td>First upload</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="rule-strip"><b>Never requested:</b> contacts, SMS, call log, precise background location. Each is a Play policy risk with no product justification here — and a transitive permission a library drags into the merged manifest is invisible until it causes a rejection, so the manifest is audited every release.</div>
+
+    <h3 class="minih">Performance budget</h3>
+    <div class="budget">
+      <div class="bud"><b>&lt; 2.0s</b><span>Cold start to first meaningful paint, mid-tier device</span></div>
+      <div class="bud"><b>&lt; 800ms</b><span>Warm start</span></div>
+      <div class="bud"><b>&lt; 100ms</b><span>Tab switch, stacks preserved</span></div>
+      <div class="bud"><b>60fps</b><span>Sustained list scroll, no blank cells on fling</span></div>
+      <div class="bud"><b>&lt; 16ms</b><span>Calendar month frame while scrolling</span></div>
+      <div class="bud"><b>&lt; 40MB</b><span>Base download size via bundle splits</span></div>
+    </div>
+  </section>
+
+  <!-- ============ PLAY ============ -->
+  <section id="play">
+    <p class="sec-n">09 — Google Play</p>
+    <h2>From “it works” to “it’s downloadable”</h2>
+    <p class="sub">This is where most first releases lose weeks, so it is specified rather than discovered. Full detail in <code>docs/14</code>.</p>
+
+    <div class="ladder">
+      <div class="rung"><b>Internal</b><span>≤100 testers</span><i>minutes</i></div>
+      <div class="rung"><b>Closed</b><span>named groups</span><i>~1 day</i></div>
+      <div class="rung"><b>Open beta</b><span>public opt-in</span><i>~1 day</i></div>
+      <div class="rung rung-prod"><b>Production</b><span>1 → 5 → 20 → 50 → 100%</span><i>staged</i></div>
+    </div>
+    <p class="loop-note">Staged rollout is mandatory here, because a bad release can stop a host accepting a booking. Halt criteria checked at each stage: crash-free sessions below 99.5%, ANR above 0.47%, a spike in payment or booking errors, or a rating drop. Play halts and resumes a rollout without needing a new version.</p>
+
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Trap</th><th>What it costs</th><th>The fix</th></tr></thead>
+        <tbody>
+          <tr><td><b>New-account testing rule</b></td><td>Two weeks of calendar time, discovered at submission</td><td>Personal accounts need 12 testers opted in for 14 continuous days before production access. Schedule it as a calendar item, not an engineering task.</td></tr>
+          <tr><td><b>Wrong signing fingerprint</b></td><td>Deep links work in testing, break in production</td><td>App Links and Google API keys must list the <em>Play signing</em> SHA-256, not just the upload key's.</td></tr>
+          <tr><td><b>Data safety mismatch</b></td><td>Rejection, then a policy strike</td><td>The declaration must match real behaviour per data type. Re-check it on any release that changes what is collected.</td></tr>
+          <tr><td><b>Missing account deletion</b></td><td>Rejection</td><td>Required in-app <em>and</em> at a public web URL. The web URL is not optional.</td></tr>
+          <tr><td><b>UGC without moderation</b></td><td>Rejection</td><td>Listings, reviews and messages need reporting, blocking and a published policy — all reachable from inside the app.</td></tr>
+          <tr><td><b>Permanent applicationId</b></td><td>Unfixable after first publish</td><td>Decide <code>com.{org}.pmsabn</code> before the first upload, not during it.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="rule-strip" style="border-left-color:var(--host);background:var(--host-soft)"><b>Ship features dark.</b> Every release goes out with new feature flags at 0% and is enabled separately. This decouples release risk from feature risk — it is what lets a staged rollout be halted without reverting a feature, and what makes a four-hour hotfix lane possible.</div>
+  </section>
+
   <!-- ============ DELTAS ============ -->
   <section id="deltas">
-    <p class="sec-n">08 — Platform deltas</p>
+    <p class="sec-n">10 — Platform deltas</p>
     <h2>What changes on Android, and why</h2>
     <p class="sub">The list is deliberately short. Everything not on it is shared — and the reasons matter more than the mappings, because they are what let you make the same call for a screen not yet designed.</p>
 
@@ -498,7 +651,7 @@ footer .mono{font-size:12px}
 
   <!-- ============ ORDER ============ -->
   <section id="order">
-    <p class="sec-n">09 — Build order</p>
+    <p class="sec-n">11 — Build order</p>
     <h2>The sequence that avoids retrofits</h2>
     <p class="sub">Ordered by what unblocks the most downstream work, not by what is most visible. The first three steps produce no screens and are the difference between a system that stays modular and one that does not.</p>
 
@@ -522,7 +675,7 @@ footer .mono{font-size:12px}
 <footer>
   <div class="wrap">
     <span>Full control-by-control detail in the repository:</span>
-    <span class="mono">docs/01 architecture · 02 data model · 03 guest front end · 04 host dashboard · 05 Android · 06 navigation · 07 data flow · 08 design system</span>
+    <span class="mono">docs/01 architecture · 02 data model · 03 guest front end · 04 host dashboard · 05 Android overview · 06 navigation · 07 data flow · 08 design system · 09 admin back-office · 10 field app · 11–12 Android screen catalog · 13 Android foundation · 14 Play Store release</span>
   </div>
 </footer>
 
@@ -648,6 +801,58 @@ const SCREENS = [
    t:['org_members','roles','role_permissions','listing_collaborators','audit_log'],
    web:'Table plus an editable roles × permissions matrix.',
    and:'Member cards; the matrix is read-only at phone width.'},
+  // ---- ADMIN ----
+  {s:'admin',n:'Operator overview',r:'/admin',w:'Operational health, not vanity metrics.',
+   c:'Live tiles with thresholds — payment failure rate, payout queue depth and oldest item, moderation backlog, open T&S cases by severity, support queue age, API error rate. A breaching tile moves to the top and takes a warning treatment',
+   t:['payments','payouts','listings','audit_log'],
+   web:'Sidebar shell with an environment badge — PROD in red — which prevents the single most damaging class of operator error.',
+   and:'Not shipped to mobile. Operator work needs the density and the audit trail of a desk.'},
+  {s:'admin',n:'Users',r:'/admin/users',w:'Everything about a person, and what can be done to their account.',
+   c:'Search by email, phone or ID · profile, activity, reservations, listings, payments, communications, notes tabs · impersonate read-only, time-boxed and logged · suspend · ban · merge duplicates · GDPR export and delete',
+   t:['users','user_profiles','identity_documents','audit_log'],
+   web:'Tabbed detail with an internal-notes rail.',and:'Not shipped to mobile.'},
+  {s:'admin',n:'Listing moderation',r:'/admin/listings',w:'Approve, correct, or reject supply before it reaches search.',
+   c:'Queue showing the listing preview, why it queued, the exact fields at issue, and prior decisions on that host · approve · approve with required edits (select fields, write the note the host sees) · reject with a taxonomy reason · escalate · duplicate clusters by address, photo hash and description fingerprint',
+   t:['listings','listing_photos','audit_log'],
+   web:'Split queue and preview, keyboard-driven for volume.',and:'Not shipped to mobile.'},
+  {s:'admin',n:'Payments & finance',r:'/admin/payments',w:'Move money correctly, and prove it later.',
+   c:'Charges with retry · refunds full, partial or goodwill · payout queue with holds and reasons · disputes with evidence assembly and deadlines · ledger reconciliation against the processor with a variance list that must be zero at close · versioned fee schedules that never alter frozen quotes',
+   t:['payments','payouts','transactions','resolutions'],
+   web:'Dense tables with a two-person approval gate over threshold.',and:'Not shipped to mobile.'},
+  {s:'admin',n:'Trust & safety',r:'/admin/trust',w:'Cases, with SLA timers by severity.',
+   c:'P0 to P3 queue · linked users, listings, reservations and messages · evidence and investigation log · suspend, remove content, refund and rebook, escalate · blocklists by email, phone, device and payment fingerprint · review moderation citing the specific policy clause',
+   t:['reviews','audit_log','users','listings'],
+   web:'Case workspace with everything linked in one view.',and:'Not shipped to mobile.'},
+  {s:'admin',n:'Content & taxonomy',r:'/admin/content',w:'The screen that makes “nothing hard-coded” real.',
+   c:'CRUD for every taxonomy — amenities, property types, house rules, safety items, cancellation policies, review categories, block reasons, locales, currencies · staged changes with a diff preview naming exactly which listings and screens are affected before publish',
+   t:['taxonomy_*'],
+   web:'Staging and publish, never direct writes.',and:'Not shipped to mobile.'},
+  {s:'admin',n:'Configuration',r:'/admin/config',w:'Flags, capabilities, markets, staff.',
+   c:'Feature flags with rollout percentage, allowlists and a kill switch · per-org capability grants · market currencies, locales, tax and legal rules · rate limits · staff accounts, roles, 2FA enforcement and access reviews',
+   t:['feature_flags','org_capabilities','taxes'],
+   web:'Every change audited and announced to a staff channel.',and:'Not shipped to mobile.'},
+  {s:'admin',n:'Audit log',r:'/admin/audit',w:'Append-only, and not even an admin can delete a row.',
+   c:'Filter by actor, resource, action, date and IP · per-entry diff viewer · CSV export',
+   t:['audit_log'],
+   web:'Immutable table with a diff viewer.',and:'Not shipped to mobile.'},
+
+  // ---- FIELD ----
+  {s:'field',n:'Schedule',r:'/field/schedule',w:'Where do I go next, and by when.',
+   c:'Agenda grouped by day · swipeable 7-day strip · job card showing the working window derived from checkout and the next check-in, address, travel time from the previous job, checklist progress · Navigate hands off to the maps app',
+   t:['tasks','reservations','properties'],
+   web:'Available but secondary — this role works from a phone.',
+   and:'The primary surface. One-handed, large targets, glanceable. The gap window (“clean between 11:00 checkout and 15:00 check-in”) is the most valuable thing on the screen.'},
+  {s:'field',n:'Task detail',r:'/field/tasks/[id]',w:'Do the job, prove it was done.',
+   c:'Access codes, lockbox, parking, alarm, wifi with copy buttons · checklist grouped by room with photo-required items that open the camera directly · report an issue with category, photos and severity · supply logging against restock thresholds · manager comment thread · complete, enabled only when every required item and photo is captured',
+   t:['tasks','task_checklist_items','inventory_items'],
+   web:'Same content, desk layout.',
+   and:'Fully offline: checklists, photo capture, status changes and completion all work with no signal and replay on reconnect.'},
+  {s:'field',n:'Field profile',r:'/field/profile',w:'Assigned work and preferences — and nothing else.',
+   c:'Assigned properties · completed-job history · availability preferences · notifications · language · support',
+   t:['org_members','tasks','listing_collaborators'],
+   web:'Simple settings list.',
+   and:'No financials appear anywhere in this mode. A cleaner sees an address, access instructions and a task list — never a payout, a guest phone number or a reservation total.'},
+
   {s:'host',n:'Settings',r:'/hosting/settings/*',w:'Everything that configures the rest.',
    c:'Account · payments and payouts · taxes · notification matrix across in-app, push, email and SMS · hosting defaults · professional tools as capability toggles · connected apps, channels, API keys, webhooks and sync logs',
    t:['users','org_capabilities','feature_flags','notification_preferences','listing_channels'],
