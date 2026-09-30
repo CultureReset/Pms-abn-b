@@ -1,70 +1,45 @@
-# PMS-ABN — Airbnb-Class Rental Platform, Rebuilt Modular
+# Pms-abn-b
 
-A ground-up rebuild of an Airbnb-style short-term-rental platform: the **public
-guest front end** and the **host / property-manager dashboard**, shipped to
-**web** and **Android (Expo / React Native)** from one shared core.
+Specification documents (no code) for an Airbnb-style vacation-rental platform: guest site, host dashboard, admin back office, cleaner app and an Android app.
 
-This repository currently contains **the map, not the machine**. Before writing
-application code, every screen, every section, every button, every field and
-every table is specified here so the build is mechanical rather than
-improvised.
+## What it is
 
-## Read the map in this order
+A blueprint. The repo holds 16 files, all documentation, written so that a later build is "mechanical rather than improvised". A guest searches, books and manages a trip; a host manages listings, calendar, price, reservations and payouts; a field worker (cleaner) turns properties over; an operator moderates, refunds and configures the whole thing. There is no `package.json`, source code, SQL or script in the repo.
 
-| Doc | What it answers |
-|-----|-----------------|
-| [`docs/01-architecture.md`](docs/01-architecture.md) | How the system is layered, and what "modular, nothing hard-coded" concretely means |
-| [`docs/02-data-model.md`](docs/02-data-model.md) | Every table, column, enum and relationship behind every screen |
-| [`docs/03-public-frontend.md`](docs/03-public-frontend.md) | The guest side: home, search, listing page, booking flow, trips |
-| [`docs/04-host-dashboard.md`](docs/04-host-dashboard.md) | The host dashboard, section by section, control by control |
-| [`docs/05-mobile-app.md`](docs/05-mobile-app.md) | The Android app in overview: modes, tabs, what changes from web and why |
-| [`docs/06-navigation-map.md`](docs/06-navigation-map.md) | Every route, and where every click goes, on both platforms |
-| [`docs/07-api-and-dataflow.md`](docs/07-api-and-dataflow.md) | How a pixel on screen is wired to a row in the database |
-| [`docs/08-design-system.md`](docs/08-design-system.md) | Tokens, primitives and the component vocabulary both platforms share |
-| [`docs/09-admin-backoffice.md`](docs/09-admin-backoffice.md) | The operator surface: moderation, finance, trust & safety, taxonomy, flags, audit |
-| [`docs/10-field-app.md`](docs/10-field-app.md) | The cleaner / field-staff mode: schedule, checklists, offline contract |
+## How it works
 
-### The Android app, in full
+Read the docs in `docs/` in order:
 
-| Doc | What it answers |
-|-----|-----------------|
-| [`docs/11-android-catalog-traveller.md`](docs/11-android-catalog-traveller.md) | Every system, auth and traveller screen — app bar, body, every control, gestures, states, exits |
-| [`docs/12-android-catalog-host.md`](docs/12-android-catalog-host.md) | Every hosting screen, same depth |
-| [`docs/13-android-foundation.md`](docs/13-android-foundation.md) | Stack, route tree, deep links, offline queue, push channels, permissions, theming, a11y, performance budget, security, testing |
-| [`docs/14-play-store-release.md`](docs/14-play-store-release.md) | Signing, tracks, staged rollout, store listing, data safety, policy compliance, release checklist |
+- `01-architecture.md`: proposed layers. Next.js web app, an Expo / React Native Android app, shared packages (contracts, api, domain, state, modules, i18n, config, ui-tokens), Postgres on Supabase with row-level security, edge functions, realtime, storage.
+- `02-data-model.md`: every table, column, enum and relationship, as a written spec (not a migration).
+- `03-public-frontend.md`, `04-host-dashboard.md`, `09-admin-backoffice.md`, `10-field-app.md`: the screens for guest, host, admin and field staff.
+- `05-mobile-app.md`, `11-android-catalog-traveller.md`, `12-android-catalog-host.md`, `13-android-foundation.md`, `14-play-store-release.md`: the Android app and its release.
+- `06-navigation-map.md`, `07-api-and-dataflow.md`, `08-design-system.md`: routes, data flow, design tokens.
+- `system-map.html`: a single-file interactive version of the spec.
 
-## The one-paragraph version
+Build rules the docs set out: no hard-coded content, every dashboard section is a plug-in module, one shared core with two shells, every screen declares its data needs, and the server is the authority on price, availability and permissions.
 
-A **guest** searches listings, opens a listing, books it, and manages the trip.
-A **host** owns listings, controls their availability and price on a calendar,
-receives reservations, talks to guests, gets paid, and is measured on
-performance. A **field worker** turns the property over between the two. An
-**operator** moderates, refunds and configures the whole thing. Everything else
-in the product is a refinement of those sentences. The dashboard is simply the
-host's control surface over the state that guest actions keep changing.
+## Run it
 
-**Four surfaces, five modes:** guest web · host web · admin web · and one
-Android app carrying Travelling, Hosting and Field modes — all on one shared
-core.
+Nothing to run or install. Open `docs/system-map.html` in a browser, or read the markdown files. No environment variables are used.
 
-## Non-negotiable build rules
+## Status
 
-1. **No hard-coded content.** No literal strings, prices, fees, amenity lists,
-   statuses, or nav items in components. All of it is data or config.
-2. **Every dashboard section is a plug-in module** implementing one contract.
-   Adding a section must never require editing the shell.
-3. **One core, two shells.** Types, state, validation, permissions and the API
-   client are shared. Only the view layer is per-platform.
-4. **Every screen declares its data needs.** No component fetches ad hoc.
-5. **Server is the authority.** Price, availability and permissions are
-   recomputed server-side. The client never decides money.
+Stalled: detailed specification only; no application code was ever written.
 
-## Visual map
+## Where it fits
 
-An interactive, browsable version of this spec — the guest→host loop, the
-filterable screen inventory with web/Android deltas, calendar states, and the
-build order — is published at:
+```mermaid
+flowchart LR
+  SPEC[Pms-abn-b docs] -.->|would be built into| WEB[Next.js web app]
+  SPEC -.-> AND[Expo Android app]
+  WEB -.-> SB[(Supabase Postgres)]
+  AND -.-> SB
+```
 
-https://claude.ai/code/artifact/29bb0677-0e37-4a6c-adf0-e7e3796b8c5d
+Dashed lines mean planned, not built. Nothing in this repo calls or is called by another repo.
 
-Source: [`docs/system-map.html`](docs/system-map.html)
+## Related repos
+
+- Boat-booker: same "rebuild a marketplace in a modular way" approach, but it actually implements a booking marketplace (for boat trips), so it could serve as a starting point.
+- launching-GCR (`rental-profile.html`) and cybercheck-api-database: touch rentals only by topic; no shared code.
